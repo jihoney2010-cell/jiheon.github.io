@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>김지헌 | 동아리 지원 포트폴리오</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(1200px 700px at 20% 10%, rgba(56, 189, 248, 0.22), transparent 60%),
+        radial-gradient(900px 600px at 80% 15%, rgba(59, 130, 246, 0.18), transparent 55%),
+        radial-gradient(900px 700px at 50% 100%, rgba(14, 165, 233, 0.18), transparent 60%),
+        linear-gradient(135deg, #0b1220 0%, #0b2a46 45%, #08101d 100%);
+      font-family: "Noto Sans KR", -apple-system, BlinkMacSystemFont, sans-serif;
+      color: #e2e8f0;
+      padding: 40px 20px 60px;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    /* 헤더 */
+    header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    header h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #f8fafc;
+      margin-bottom: 4px;
+      letter-spacing: -0.02em;
+    }
+
+    header .subtitle {
+      font-size: 0.9rem;
+      color: #94a3b8;
+    }
+
+    /* 프로필 카드 */
+    .profile-card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      border-radius: 20px;
+      padding: 24px 22px;
+      margin-bottom: 28px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 18px 45px rgba(2, 6, 23, 0.35);
+    }
+
+    .profile-card h2 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .profile-card h2 span {
+      font-size: 1.2rem;
+    }
+
+    .profile-info {
+      display: grid;
+      gap: 10px;
+    }
+
+    .profile-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+
+    .profile-row .label {
+      color: #94a3b8;
+      min-width: 80px;
+      flex-shrink: 0;
+    }
+
+    .profile-row .value {
+      color: #e2e8f0;
+    }
+
+    .profile-awards {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .profile-awards .top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .profile-awards .label {
+      color: #94a3b8;
+      font-size: 0.9rem;
+    }
+
+    .profile-awards .hint {
+      font-size: 0.8rem;
+      color: #38bdf8;
+    }
+
+    .profile-awards ul {
+      list-style: none;
+    }
+
+    .profile-awards li {
+      font-size: 0.95rem;
+      color: #e2e8f0;
+      padding: 8px 0;
+      padding-left: 20px;
+      position: relative;
+      cursor: pointer;
+      transition: color 0.15s ease, transform 0.15s ease;
+    }
+
+    .profile-awards li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: #38bdf8;
+    }
+
+    .profile-awards li:hover {
+      color: #bae6fd;
+      transform: translateX(2px);
+    }
+
+    /* 수상 · 임명장 이미지 */
+    .cert-section {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      border-radius: 20px;
+      padding: 24px 22px;
+      margin-bottom: 28px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 18px 45px rgba(2, 6, 23, 0.35);
+    }
+
+    .cert-section h2 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cert-section h2 span {
+      font-size: 1.2rem;
+    }
+
+    .cert-list {
+      display: flex;
+      flex-direction: row;
+      gap: 16px;
+      flex-wrap: nowrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      overflow-x: auto;
+      padding-bottom: 6px;
+    }
+
+    .cert-item {
+      text-align: center;
+      flex: 0 0 240px;
+    }
+
+    .cert-item .cert-label {
+      font-size: 0.95rem;
+      color: #94a3b8;
+      margin-bottom: 10px;
+    }
+
+    .cert-item img,
+    .cert-item embed {
+      display: block;
+      width: 100%;
+      max-width: 240px;
+      margin: 0 auto;
+      border-radius: 12px;
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      background: rgba(2, 6, 23, 0.25);
+    }
+
+    .cert-item embed {
+      height: 420px;
+    }
+
+    /* 푸터 */
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 0.9rem;
+      color: #64748b;
+    }
+
+    @media (max-width: 520px) {
+      .cert-item {
+        flex: 0 0 220px;
+      }
+
+      .cert-item img,
+      .cert-item embed {
+        max-width: 220px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>김지헌</h1>
+      <p class="subtitle">동아리 지원 포트폴리오</p>
+    </header>
+
+    <!-- 프로필 -->
+    <section class="profile-card">
+      <h2><span>👤</span> 프로필</h2>
+      <div class="profile-info">
+        <div class="profile-row">
+          <span class="label">이름</span>
+          <span class="value">김지헌</span>
+        </div>
+        <div class="profile-row">
+          <span class="label">학번</span>
+          <span class="value">10309</span>
+        </div>
+        <div class="profile-row">
+          <span class="label">출신 중학교</span>
+          <span class="value">관평중학교 졸업</span>
+        </div>
+      </div>
+      <div class="profile-awards">
+        <div class="top-row">
+          <div class="label">수상 · 활동</div>
+          <div class="hint">수상 내역을 눌러 상장을 확인해 보세요.</div>
+        </div>
+        <ul>
+          <li data-cert="attendance">3년 개근상</li>
+          <li data-cert="vice">전교부회장 (중학교 재학 시)</li>
+          <li data-cert="commendation">대전광역시서부교육지원청 교육장 표창장</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 수상 · 임명장 -->
+    <section class="cert-section" id="certSection" style="display: none;">
+      <h2><span>🏅</span> 수상 · 임명장</h2>
+      <div class="cert-list">
+        <div class="cert-item">
+          <p class="cert-label">3년 개근상</p>
+          <img src="assets/attendance-award.png" alt="3년 개근상" data-cert-image="attendance" />
+        </div>
+        <div class="cert-item">
+          <p class="cert-label">전교부회장 임명장</p>
+          <img src="assets/vice-president-appointment.png" alt="전교부회장 임명장" data-cert-image="vice" />
+        </div>
+        <div class="cert-item">
+          <p class="cert-label">표창장</p>
+          <img src="assets/commendation.png" alt="표창장" data-cert-image="commendation" />
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      김지헌 · 동아리 지원 포트폴리오
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var awardItems = document.querySelectorAll('.profile-awards li[data-cert]');
+      var certImages = document.querySelectorAll('img[data-cert-image]');
+      var certSection = document.getElementById('certSection');
+      var firstClickDone = false;
+
+      function showCert(key) {
+        if (certSection && !firstClickDone) {
+          certSection.style.display = 'block';
+          firstClickDone = true;
+        }
+
+        certImages.forEach(function (img) {
+          var match = img.getAttribute('data-cert-image') === key;
+          img.style.opacity = match ? '1' : '0.2';
+          img.style.transform = match ? 'scale(1.03)' : 'scale(1)';
+        });
+      }
+
+      awardItems.forEach(function (item) {
+        item.addEventListener('click', function () {
+          var key = item.getAttribute('data-cert');
+          showCert(key);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
